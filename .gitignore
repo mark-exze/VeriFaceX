@@ -33,7 +33,7 @@ Thumbs.db
 /oauth-secrets*.json
 /private-audit/
 
-# Never publish runtime credentials or local datasets.
+# Keep runtime credentials and datasets out of source control.
 *.pem
 *.key
 *.p12

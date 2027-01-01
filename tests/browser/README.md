@@ -62,7 +62,3 @@ at 1440px and 390px, blocks external resources, and checks script errors and
 horizontal overflow. It does not test physical camera performance. Results stay
 under ignored storage/framework/testing/live-ui. Stop the temporary server after
 verification.
-
-## Public source edition
-
-This repository starts with a fresh history. Private operational notes, personal portraits, databases, uploads, credentials, backups, and local environment files are excluded. Researcher images use the application logo. Tests and development seeders contain synthetic fixtures and development-only passwords; never use those passwords in production. Configure your own email sender and secrets privately. See [publication review](docs/PUBLICATION_REVIEW.md).

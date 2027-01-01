@@ -124,4 +124,4 @@ VeriFaceX is a capstone research system. Automated tests verify defined software
 
 ## Public source edition
 
-This repository starts with a fresh history. Private operational notes, personal portraits, databases, uploads, credentials, backups, and local environment files are excluded. Researcher images use the application logo. Tests and development seeders contain synthetic fixtures and development-only passwords; never use those passwords in production. Configure your own email sender and secrets privately. See [publication review](docs/PUBLICATION_REVIEW.md).
+This repository receives sanitized source updates from a private development repository. Private history, credentials, databases, runtime records, internal handoff notes and personal portraits are excluded. Tests and development seeders use synthetic fixtures and development-only passwords; never use them in production. See [publication safeguards](docs/PUBLICATION_REVIEW.md).
