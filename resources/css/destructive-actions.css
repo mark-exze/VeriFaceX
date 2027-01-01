@@ -1,0 +1,15 @@
+:root { --vx-destructive-overlay: rgba(7,26,18,.65); }
+.destructive-action-dialog { margin: auto; width: min(480px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 0; border: 1px solid var(--vx-border); border-radius: var(--vx-radius-lg); background: var(--vx-surface); color: var(--vx-text); box-shadow: var(--vx-shadow-sm); }
+.destructive-action-dialog::backdrop { background: var(--vx-destructive-overlay); }
+.destructive-action-dialog .modal-header, .destructive-action-dialog .modal-body, .destructive-action-dialog .modal-footer { padding: 18px 20px; }
+.destructive-action-dialog .modal-header { border-bottom: 1px solid var(--vx-border); }
+.destructive-action-dialog h2 { margin: 4px 0 0; font-size: 1.2rem; }
+.destructive-action-dialog p, .destructive-action-dialog li { margin: 8px 0; line-height: 1.5; font-size: .85rem; }
+.destructive-action-dialog label { display: block; margin-top: 14px; font-weight: 600; font-size: .85rem; }
+.destructive-action-dialog label > input, .destructive-action-dialog .vx-password-field { margin-top: 6px; }
+.destructive-action-dialog [hidden] { display: none !important; }
+.destructive-action-dialog input::-ms-reveal { display: none; }
+.destructive-action-dialog ul { padding-left: 18px; color: var(--vx-text-muted); }
+.destructive-action-dialog .modal-footer { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--vx-border); }
+.destructive-action-dialog button:focus-visible { outline: 2px solid var(--vx-brand); outline-offset: 2px; }
+body:has(.destructive-action-dialog[open]) { overflow: hidden; }

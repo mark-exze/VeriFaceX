@@ -1,0 +1,165 @@
+/* Final shared layout layer. Keep readable content and touch targets while
+   removing duplicated outer padding across role-specific styles. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.workspace-timezone { font-size: .72rem; color: var(--vx-text-muted); margin: 0 0 6px; }
+.workspace-index { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.workspace-index a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--vx-border); border-radius: 7px; background: var(--vx-surface); color: var(--vx-text); text-decoration: none; font-size: .78rem; }
+.workspace-index a:hover { border-color: var(--vx-brand); background: var(--vx-brand-faint); }
+.workspace-index span { color: var(--vx-brand); font-variant-numeric: tabular-nums; }
+.workspace-sections { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.workspace-section { min-width: 0; scroll-margin-top: 84px; }
+.workspace-section .card-header p { font-size: .75rem; color: var(--vx-text-muted); margin-top: 3px; }
+.dashboard-trends { margin-bottom: 12px; }
+.dashboard-trends > h2 { margin: 0 0 10px; color: var(--vx-text); font-size: .95rem; font-weight: 650; }
+.report-scope { padding: 8px 12px; border-left: 3px solid var(--vx-brand); background: var(--vx-surface-muted); font-size: .78rem; line-height: 1.5; }
+.student-enrollment-summary { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.student-enrollment-summary .table-secondary { margin: 0; white-space: nowrap; }
+@media screen {
+    /* Leave a 12px gap beyond the fixed 26px sidebar handle, even when collapsed. */
+    .portal-ui .page-content { padding: 10px 22px 22px 38px !important; max-width: 1680px; }
+    .portal-ui .sidebar-header { padding: 18px 20px !important; min-height: 96px; }
+    .portal-ui .nav-menu { padding: 10px 10px 14px !important; }
+    .portal-ui .nav-section { padding: 12px 12px 5px !important; }
+    .portal-ui .nav-item { min-height: 38px; padding: 8px 11px !important; margin: 2px 0; font-size: .8rem !important; }
+    .portal-ui .top-bar { min-height: 60px; padding: 8px 22px !important; }
+    .portal-ui .footer { padding: 12px 22px 12px 38px !important; font-size: .72rem !important; }
+    .portal-ui .card { border-radius: 12px !important; margin-bottom: 12px; }
+    .portal-ui .card-header { padding: 12px 14px !important; gap: 10px; flex-wrap: wrap; }
+    .portal-ui .card-title { font-size: .95rem !important; }
+    .portal-ui .filter-card, .portal-ui .report-controls { padding: 12px 14px !important; }
+    .portal-ui .filter-panel { margin-bottom: 12px; }
+    .portal-ui .form-group { margin-bottom: 12px; }
+    .portal-ui .form-row, .portal-ui .managed-user-grid { gap: 12px; }
+    .portal-ui .form-input { min-height: 36px; padding: 7px 10px !important; font-size: .8rem !important; border-radius: 7px !important; }
+    .portal-ui .search-control .form-input { padding-left: 44px !important; }
+    .portal-ui .btn { min-height: 34px; padding: 7px 11px !important; gap: 5px; font-size: .78rem !important; border-radius: 7px !important; box-shadow: none !important; }
+    .portal-ui .btn-sm { min-height: 30px; padding: 5px 9px !important; font-size: .74rem !important; }
+    .portal-ui .admin-back-link { min-height: 28px; padding: 4px 8px !important; font-size: .72rem !important; }
+    .portal-ui .admin-navigation-row { margin: 0 0 6px; }
+    .portal-ui :is(.table-container, .table-responsive) > table th { padding: 6px 12px !important; font-size: .72rem !important; letter-spacing: .025em; text-transform: none; }
+    .portal-ui :is(.table-container, .table-responsive) > table td { padding: 5px 12px !important; font-size: .8rem !important; line-height: 1.35; vertical-align: middle; }
+    .portal-ui .table-primary { font-size: .8rem !important; line-height: 1.4; }
+    .portal-ui .table-secondary { font-size: .73rem !important; line-height: 1.4; margin-top: 2px; }
+    .portal-ui .table-container td .btn { min-height: 30px; }
+    .portal-ui .empty-state { padding: 22px 14px !important; min-height: 0; font-size: .8rem; }
+    .portal-ui .empty-state--stacked { gap: 7px; }
+    .portal-ui .report-page { gap: 12px; }
+    .portal-ui .metric-grid { gap: 8px; }
+    .portal-ui .metric-card { padding: 12px; border-radius: 10px; }
+    .portal-ui .metric-card strong { font-size: 1.35rem; }
+    .portal-ui .modal-header, .portal-ui .modal-body { padding: 16px 18px !important; }
+    .portal-ui .managed-user-modal .modal-header { min-height: 88px; padding-right: 70px !important; }
+    .portal-ui .modal-footer { min-height: 0; padding: 10px 18px !important; }
+    .portal-ui .status-badge { padding: 4px 7px !important; font-size: .7rem !important; }
+    .portal-ui .workspace-section { margin-bottom: 0; }
+    .portal-ui .workspace-sections { margin-bottom: 12px; }
+    .portal-ui .report-table-card, .portal-ui .offering-directory { padding: 0 !important; }
+}
+@media (max-width: 1000px) { .workspace-sections { grid-template-columns: 1fr; } }
+@media screen and (max-width: 768px) {
+    .portal-ui .page-content { padding: 8px 12px 18px 38px !important; }
+    .portal-ui :is(.table-container, .table-responsive) > table td { padding: 5px 10px !important; }
+    .portal-ui .card-header { padding: 11px 12px !important; }
+}
+/* Desktop lists: compact the controls as well as the cells. Tall row toggles
+   and More buttons otherwise determine the row height regardless of padding. */
+@media screen and (min-width: 821px) and (pointer: fine) {
+    /* Use the full available card width with meaningful, balanced columns. */
+    .portal-ui .student-table > table { width: 100%; min-width: 760px; margin-inline: 0; table-layout: fixed; }
+    .portal-ui .student-table thead th:nth-child(1) { width: 42px; }
+    .portal-ui .student-table thead th:nth-child(3) { width: 15%; }
+    .portal-ui .student-table thead th:nth-child(4) { width: 25%; white-space: normal; }
+    .portal-ui .student-table thead th:nth-child(5) { width: 15%; }
+    .portal-ui .student-table thead th:nth-child(6) { width: 96px; }
+    .portal-ui .student-table td.student-identity { white-space: normal; overflow-wrap: anywhere; }
+    .portal-ui .faculty-table > table { width: 100%; margin-inline: 0; }
+    .portal-ui :is(.table-container, .table-responsive) > table tbody tr { --vx-table-min: 32px; }
+    .portal-ui :is(.table-container, .table-responsive) > table tbody :is(th, td) { padding-block: 3px !important; }
+    .portal-ui :is(.table-container, .table-responsive) > table tbody :is(td, th) > .btn,
+    .portal-ui :is(.table-container, .table-responsive) > table tbody :is(td, th) > form > .btn,
+    .portal-ui :is(.table-container, .table-responsive) > table tbody :is(td, th) > details > summary,
+    .portal-ui :is(.table-container, .table-responsive) > table tbody .student-row-toggle {
+        min-height: 26px;
+        padding-block: 3px !important;
+        line-height: 1.2;
+    }
+    .portal-ui :is(.table-container, .table-responsive) > table tbody :is(.status-badge, .academic-badge) { padding-block: 2px !important; }
+    .portal-ui .student-table tr[data-student-details-row] > td { padding-block: 12px !important; }
+}
+@media (pointer: coarse) {
+    .portal-ui .btn, .portal-ui .form-input, .portal-ui .nav-item { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portal-ui .dropdown-menu.show { animation: vx-menu-in 140ms ease-out; transform-origin: top right; }
+    .portal-ui .modal-content { animation: vx-menu-in 160ms ease-out; }
+    .portal-ui .btn, .workspace-index a { transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+    @keyframes vx-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media print {
+    .sidebar-edge-toggle, .workspace-index { display: none !important; }
+    .report-scope { color: var(--vx-text); background: none; border: 1px solid var(--vx-border-strong); }
+    .workspace-sections { display: block; }
+}
+
+@media screen {
+    .portal-ui { --student-header-height: 76px; }
+    .portal-ui .sidebar-header,
+    .portal-ui .top-bar {
+        box-sizing: border-box;
+        height: var(--student-header-height);
+        min-height: var(--student-header-height);
+        padding-block: 8px !important;
+    }
+    .portal-ui .sidebar-header { display: flex; flex-direction: column; justify-content: center; }
+    .student-portal-shell .main-content, .instructor-portal-shell .main-content { padding-top: var(--student-header-height); }
+}
+
+/* Shared form dialog layout keeps actions visible and helper text readable. */
+@media screen {
+.portal-ui .modal-content:has(> form){display:flex;flex-direction:column;max-height:calc(100dvh - 32px);border-color:var(--vx-border)!important}
+.portal-ui .modal-content>.modal-header{flex-shrink:0;text-align:left}
+.portal-ui .modal-content>form:has(>.modal-body){display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.portal-ui .modal-content>form>.modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 24px!important}
+.portal-ui .modal-content>form>.modal-footer{flex-shrink:0;padding:14px 24px!important;gap:10px}
+.portal-ui .modal-content .form-help,.portal-ui .modal-content .form-group small{display:block;margin:6px 0 0;text-align:left!important;line-height:1.5;color:var(--vx-text-muted);font-size:.75rem}
+.portal-ui .modal-content .form-error{color:var(--vx-danger-strong)!important}
+.portal-ui .modal-content .form-input{min-height:42px;border-radius:8px!important}
+.portal-ui .managed-user-modal{width:min(800px,calc(100vw - 32px))!important;max-width:800px!important}
+.portal-ui .managed-user-modal .modal-header{min-height:0;padding:20px 76px 18px 24px!important}
+.portal-ui .managed-user-modal .modal-header h3{font-size:1.25rem!important}
+.portal-ui .managed-user-modal .modal-header p{max-width:60ch}
+.portal-ui .managed-user-modal .modal-close{top:18px;right:20px}
+.portal-ui .managed-user-grid{gap:16px 20px;align-items:start}
+.portal-ui .managed-user-section-heading{align-items:flex-start;flex-direction:column;gap:3px;margin:2px 0 0;padding-top:14px}
+.portal-ui .managed-user-section-first{border-top:0;padding-top:0;margin-top:0}
+.portal-ui .managed-user-modal .modal-footer{min-height:0}
+.portal-ui .modal-content>form>.modal-footer .btn{min-height:42px}
+}
+@media screen and (max-width:600px){
+.portal-ui .managed-user-grid{grid-template-columns:1fr}
+.portal-ui .modal-content>form>.modal-body{padding:16px!important}
+.portal-ui .modal-content>form>.modal-footer{padding:12px 16px!important;flex-wrap:wrap}
+.portal-ui .modal-content>form>.modal-footer .btn{flex:1;justify-content:center}
+.portal-ui .managed-user-modal .modal-header{padding:18px 64px 16px 16px!important}
+.portal-ui .managed-user-modal .modal-close{right:14px;top:16px}
+}
+
+/* Form dialogs share a quiet, left-aligned hierarchy across portal pages. */
+@media screen {
+ .portal-ui .modal-content .form-group,
+ .portal-ui .modal-content .form-group label,
+ .portal-ui .managed-user-section-heading,
+ .portal-ui .academic-form-section { text-align: left !important; }
+ .portal-ui .academic-modal { width: min(720px,calc(100vw - 32px)) !important; max-width: 720px !important; }
+ .portal-ui .academic-modal .modal-header { min-height: 0; padding: 18px 72px 18px 24px !important; }
+ .portal-ui .academic-modal .modal-header h3 { font-size: 1.25rem !important; font-weight: 700; }
+ .portal-ui .academic-form-grid { gap: 14px 20px; }
+ .portal-ui .academic-form-section { margin-top: 2px; padding-top: 14px; }
+ .portal-ui .academic-form-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+ .portal-ui .academic-form-section span { color: var(--vx-text); font-size: .8rem; font-weight: 700; }
+ .portal-ui .modal-content > form > .modal-footer { justify-content: flex-end; }
+}
+@media screen and (max-width:600px) {
+ .portal-ui .academic-modal .modal-header { padding: 16px 64px 16px 16px !important; }
+ .portal-ui .academic-modal .modal-close { top: 14px; right: 14px; }
+}

@@ -1,0 +1,7 @@
+@extends('layouts.admin')
+@section('header-page','Activity results')
+@section('content')
+<x-page-hero kicker="Learning" :title="$activity->title" summary="Progress and server-scored results. Browser event logs are incomplete review signals, not proof of misconduct." icon="ri-puzzle-line" />
+<p><a class="btn btn-secondary" href="{{ route('admin.activities.edit',$activity) }}">Activity settings</a></p>
+<div class="card table-container"><table><thead><tr><th>Participant</th><th>Stages</th><th>Total</th><th>Start / completion</th><th>Interruptions</th><th>Details</th></tr></thead><tbody>@forelse($attempts as $attempt)<tr><td>{{ $attempt->user->full_name }}<br>{{ $attempt->user->university_id }}</td><td>@foreach($attempt->stages as $stage)<div>{{ $stage->number }}. {{ $stage->status }} · {{ $stage->score }}/{{ count($attempt->snapshot[$stage->number-1]['questions'])*2 }}</div>@endforeach</td><td>{{ $attempt->stages->sum('score') }} / {{ collect($attempt->snapshot)->sum(fn($s)=>count($s['questions'])*2) }}</td><td>{{ $attempt->stages->first()?->started_at ?? 'Not started' }}<br>{{ $attempt->completed_at ?? 'In progress' }}</td><td>{{ $attempt->stages->sum(fn($s)=>$s->events->count()) }}</td><td><a href="{{ route('admin.activities.detail',[$activity,$attempt]) }}">Review attempt</a></td></tr>@empty<tr><td colspan="6">No attempts yet.</td></tr>@endforelse</tbody></table></div>{{ $attempts->withQueryString()->links() }}
+@endsection

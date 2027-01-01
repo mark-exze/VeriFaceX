@@ -1,0 +1,132 @@
+/* A dedicated top-layer workspace, independent of portal card/modal sizing. */
+#enrollModal.enrollment-scanner {
+    position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+    margin: 0; padding: 8px; border: 0; box-sizing: border-box; overflow: hidden;
+    align-items: center; justify-content: center; color: var(--vx-text);
+    background: var(--vx-ink-a62); backdrop-filter: blur(6px);
+}
+#enrollModal.enrollment-scanner:not([open]) { display: none; }
+#enrollModal.enrollment-scanner * { box-sizing: border-box; }
+#enrollModal.enrollment-scanner [hidden] { display: none !important; }
+#enrollModal.enrollment-scanner::backdrop { background: var(--vx-ink-a62); }
+#enrollModal.enrollment-scanner .enrollment-modal {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(1520px, 100%); max-width: 1520px;
+    height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); margin: auto; padding: 0; overflow: hidden;
+    border: 1px solid var(--vx-border); border-radius: 20px; background: var(--vx-surface);
+    color: var(--vx-text); box-shadow: var(--vx-shadow); text-align: left;
+}
+#enrollModal.enrollment-scanner .enrollment-modal-header {
+    display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 20px;
+    margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--vx-border);
+    border-left: 5px solid var(--vx-brand); background: var(--vx-brand-faint);
+}
+#enrollModal.enrollment-scanner .enrollment-kicker { color: var(--vx-brand-strong); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+#enrollModal.enrollment-scanner h2 { margin: 4px 0; font-size: 1.5rem; line-height: 1.2; }
+#enrollModal.enrollment-scanner #enrollDescription { margin: 0; color: var(--vx-text-muted); font-size: .85rem; }
+#enrollModal.enrollment-scanner .capture-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; padding: 12px 16px; min-height: 0; }
+#enrollModal.enrollment-scanner .capture-preview { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+#enrollModal.enrollment-scanner .camera-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; margin-bottom: 8px; color: var(--vx-text-muted); font-size: .8rem; }
+#enrollModal.enrollment-scanner .camera-toolbar span { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#enrollModal.enrollment-scanner .camera-toolbar i { width: 8px; height: 8px; border-radius: 50%; background: var(--vx-brand); }
+#enrollModal.enrollment-scanner #cameraSelect { max-width: 60%; min-width: 0; width: auto; }
+#enrollModal.enrollment-scanner .scanner-camera-frame { display: grid; place-items: center; min-width: 0; min-height: 0; container-type: size; }
+#enrollModal.enrollment-scanner .enrollment-camera-stage { position: relative; width: min(100cqw, calc(100cqh * var(--enrollment-aspect, 1.333333))); aspect-ratio: var(--enrollment-ratio, 4 / 3); margin: 0; overflow: hidden; border: 1px solid var(--vx-border); border-radius: 16px; background: var(--vx-navy); box-sizing: border-box; }
+#enrollModal.enrollment-scanner .enrollment-camera-stage video,
+#enrollModal.enrollment-scanner .enrollment-camera-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; object-fit: contain; border: 0; border-radius: 0; }
+#enrollModal.enrollment-scanner .face-position-guide { position: absolute; left: 50%; top: 50%; width: var(--enrollment-guide-width, 43%); height: auto; max-height: 75%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%); border: 2px dashed var(--vx-text-on-dark-soft); border-radius: 48%; box-shadow: 0 0 0 999px var(--vx-ink-a28); pointer-events: none; }
+#enrollModal.enrollment-scanner .scanner-preview-tip { display: none; }
+#enrollModal.enrollment-scanner .capture-panel { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; padding: 0; }
+#enrollModal.enrollment-scanner .capture-status { min-width: 0; padding: 18px; border: 1px solid var(--vx-border); border-radius: 14px; background: var(--vx-brand-faint); overflow-wrap: anywhere; }
+#enrollModal.enrollment-scanner .capture-progress { margin: 0 0 8px; font-size: .75rem; font-weight: 800; color: var(--vx-brand-strong); text-transform: uppercase; }
+#enrollModal.enrollment-scanner .pose-instruction { margin: 0; font-size: 1.2rem; line-height: 1.4; color: var(--vx-text); }
+#enrollModal.enrollment-scanner .enrollment-message { min-height: 3em; margin: 10px 0 0; font-size: .88rem; line-height: 1.6; color: var(--vx-text-secondary); }
+#enrollModal.enrollment-scanner .enrollment-message.error { color: var(--vx-danger-strong); }
+#enrollModal.enrollment-scanner .pose-stepper { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 0; margin: 0; list-style: none; }
+#enrollModal.enrollment-scanner .pose-step { display: flex; gap: 12px; min-height: 0; text-align: left; color: var(--vx-text-muted); }
+#enrollModal.enrollment-scanner .pose-step::after { display: none; }
+#enrollModal.enrollment-scanner .pose-step > span { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; margin: 0; border: 2px solid var(--vx-border-strong); border-radius: 50%; background: var(--vx-surface-muted); font-size: .8rem; font-weight: 800; }
+#enrollModal.enrollment-scanner .pose-step strong { display: block; color: var(--vx-text-secondary); font-size: .86rem; }
+#enrollModal.enrollment-scanner .pose-step small { display: block; margin-top: 4px; font-size: .77rem; }
+#enrollModal.enrollment-scanner .pose-step.is-current > span { border-color: var(--vx-brand); background: var(--vx-brand); color: var(--vx-surface); }
+#enrollModal.enrollment-scanner .pose-step.is-current strong { color: var(--vx-brand-strong); }
+#enrollModal.enrollment-scanner .pose-step.is-complete > span { border-color: var(--vx-brand); background: var(--vx-brand-soft); color: var(--vx-brand-strong); }
+#enrollModal.enrollment-scanner .scanner-lighting-tip { display: flex; gap: 8px; margin: 0; font-size: .8rem; line-height: 1.6; color: var(--vx-text-muted); }
+#enrollModal.enrollment-scanner .scanner-lighting-tip i { color: var(--vx-brand); font-size: 1.2rem; }
+#enrollModal.enrollment-scanner .modal-actions { position: static; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin: 0; padding: 16px 24px; border-top: 1px solid var(--vx-border); background: var(--vx-surface-muted); z-index: 1; }
+#enrollModal.enrollment-scanner .scanner-auto-note { flex: 1; color: var(--vx-text-muted); font-size: .8rem; }
+#enrollModal.enrollment-scanner .btn { min-height: 44px; }
+@media (max-width: 900px) {
+    #enrollModal.enrollment-scanner { padding: 0; }
+    #enrollModal.enrollment-scanner .enrollment-modal { width: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+    #enrollModal.enrollment-scanner .enrollment-modal-header { padding: 8px 12px; gap: 12px; }
+    #enrollModal.enrollment-scanner .enrollment-kicker,
+    #enrollModal.enrollment-scanner #enrollDescription { display: none; }
+    #enrollModal.enrollment-scanner .enrollment-modal-header .btn { flex: 0 0 auto; font-size: .75rem; }
+    #enrollModal.enrollment-scanner h2 { font-size: 1.25rem; }
+    #enrollModal.enrollment-scanner .capture-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 8px 12px; gap: 8px; min-height: 0; }
+    #enrollModal.enrollment-scanner .capture-panel { gap: 6px; }
+    #enrollModal.enrollment-scanner .capture-status { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0 10px; padding: 8px 10px; }
+    #enrollModal.enrollment-scanner .capture-progress { margin: 0; }
+    #enrollModal.enrollment-scanner .pose-instruction { font-size: 1rem; }
+    #enrollModal.enrollment-scanner .enrollment-message { grid-column: 1 / -1; min-height: 0; margin-top: 4px; font-size: .8rem; line-height: 1.45; }
+    #enrollModal.enrollment-scanner .pose-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    #enrollModal.enrollment-scanner .pose-step { display: flex; justify-content: center; align-items: center; gap: 6px; text-align: left; }
+    #enrollModal.enrollment-scanner .pose-step > span { flex: 0 0 24px; margin: 0; }
+    #enrollModal.enrollment-scanner .pose-step small { display: none; }
+    #enrollModal.enrollment-scanner .pose-step > span { width: 26px; height: 26px; }
+    #enrollModal.enrollment-scanner .pose-step strong { font-size: .75rem; }
+    #enrollModal.enrollment-scanner .scanner-lighting-tip,
+    #enrollModal.enrollment-scanner .scanner-preview-tip,
+    #enrollModal.enrollment-scanner .scanner-auto-note { display: none; }
+    #enrollModal.enrollment-scanner .modal-actions { padding: 10px 16px max(10px, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 540px) and (min-width: 600px) {
+    #enrollModal.enrollment-scanner { padding: 8px; }
+    #enrollModal.enrollment-scanner .enrollment-modal { height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
+    #enrollModal.enrollment-scanner .enrollment-modal-header { padding: 8px 16px; }
+    #enrollModal.enrollment-scanner #enrollDescription,
+    #enrollModal.enrollment-scanner .enrollment-kicker,
+    #enrollModal.enrollment-scanner .scanner-lighting-tip,
+    #enrollModal.enrollment-scanner .scanner-preview-tip,
+    #enrollModal.enrollment-scanner .scanner-auto-note { display: none; }
+    #enrollModal.enrollment-scanner .capture-layout { grid-template-columns: minmax(0, 1fr) 260px; grid-template-rows: minmax(0, 1fr); gap: 12px; padding: 8px 16px; }
+    #enrollModal.enrollment-scanner .capture-preview { grid-template-rows: auto minmax(0, 1fr); }
+    #enrollModal.enrollment-scanner .capture-panel { gap: 8px; }
+    #enrollModal.enrollment-scanner .capture-status { padding: 8px 10px; }
+    #enrollModal.enrollment-scanner .capture-progress { margin-bottom: 4px; }
+    #enrollModal.enrollment-scanner .pose-instruction { font-size: 1rem; }
+    #enrollModal.enrollment-scanner .enrollment-message { min-height: 0; margin-top: 4px; font-size: .78rem; line-height: 1.4; }
+    #enrollModal.enrollment-scanner .pose-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    #enrollModal.enrollment-scanner .pose-step { display: block; text-align: center; }
+    #enrollModal.enrollment-scanner .pose-step > span { width: 24px; height: 24px; margin: 0 auto 4px; }
+    #enrollModal.enrollment-scanner .pose-step strong { font-size: .7rem; }
+    #enrollModal.enrollment-scanner .pose-step small { display: none; }
+    #enrollModal.enrollment-scanner .modal-actions { padding: 8px 16px; }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+    #enrollModal.enrollment-scanner .enrollment-modal-header { padding: 10px 12px; }
+    #enrollModal.enrollment-scanner .enrollment-kicker,
+    #enrollModal.enrollment-scanner #enrollDescription { display: none; }
+    #enrollModal.enrollment-scanner h2 { font-size: 1.05rem; }
+    #enrollModal.enrollment-scanner .capture-layout { padding: 8px 12px; gap: 8px; }
+    #enrollModal.enrollment-scanner .capture-panel { gap: 8px; }
+    #enrollModal.enrollment-scanner .capture-progress { margin-bottom: 4px; }
+    #enrollModal.enrollment-scanner .enrollment-message { font-size: .75rem; line-height: 1.35; }
+    #enrollModal.enrollment-scanner .pose-step { display: flex; align-items: center; gap: 5px; text-align: left; }
+    #enrollModal.enrollment-scanner .pose-step > span { flex-basis: 22px; width: 22px; height: 22px; margin: 0; }
+    #enrollModal.enrollment-scanner .pose-step strong { font-size: .68rem; }
+    #enrollModal.enrollment-scanner .modal-actions { padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #enrollModal.enrollment-scanner[open] .enrollment-modal { animation: scanner-enter .18s ease-out; }
+    @keyframes scanner-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+#enrollModal.enrollment-scanner .capture-layout{overflow:auto;grid-template-columns:minmax(0,1fr) minmax(250px,320px)}
+#enrollModal.enrollment-scanner .capture-panel{overflow:auto;min-height:0}
+#enrollModal.enrollment-scanner .face-position-guide{box-shadow:none;border-color:#fff;outline:1px solid #087957}
+#enrollModal[data-scan-error="true"] .pose-step.is-current>span{border-color:var(--vx-danger-strong);background:var(--vx-surface);color:var(--vx-danger-strong)}
+#enrollModal.enrollment-scanner .modal-actions .btn{min-width:110px}
+@media(max-width:900px){#enrollModal.enrollment-scanner .capture-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(220px,1fr) auto}#enrollModal.enrollment-scanner .capture-panel{overflow:visible}#enrollModal.enrollment-scanner .scanner-lighting-tip{display:flex}}
+
+#enrollModal.enrollment-scanner .pose-step.is-complete>span{border-style:solid}#enrollModal.enrollment-scanner[data-scan-error="true"] .pose-step.is-current>span{border-style:dashed} @media(max-width:900px){#enrollModal.enrollment-scanner #enrollDescription{display:block;font-size:.75rem}#enrollModal.enrollment-scanner .capture-layout{grid-template-rows:minmax(280px,55dvh) auto;overflow-y:auto}#enrollModal.enrollment-scanner .pose-stepper{grid-template-columns:1fr}#enrollModal.enrollment-scanner .pose-step{justify-content:flex-start}}

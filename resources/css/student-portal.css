@@ -1,0 +1,96 @@
+/* Student portal layer: shares the Administrator and Instructor portal shell. */
+
+body { color:var(--vx-text); background:var(--vx-canvas) !important; font-size:14px !important; }
+.sidebar { z-index:1100; width:260px; background:var(--vx-sidebar-deep) !important; color:var(--vx-surface); }
+.sidebar-header { min-height:120px; padding:26px 22px !important; border-color:rgba(255,255,255,.09) !important; }
+.logo { display:flex; align-items:center; color:var(--vx-brand-on-dark-bright) !important; font-size:1.2rem !important; }
+.logo span { color:var(--vx-surface) !important; }
+.nav-menu { padding:20px 12px 28px !important; }
+.nav-section { padding:13px 12px 7px; color:var(--vx-text-soft); font-size:.64rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.nav-item { display:flex !important; min-height:45px; align-items:center; margin:2px 0; padding:10px 13px !important; border:1px solid transparent; border-radius:11px; color:var(--vx-sidebar-muted) !important; font-size:.83rem !important; font-weight:650; }
+.nav-item i { width:23px !important; margin-right:8px !important; font-size:1.05rem; }
+.nav-item:hover { background:var(--vx-white-a55) !important; color:var(--vx-brand-faint) !important; }
+.nav-item.active { border-color:var(--vx-success-strong); background:var(--vx-brand-deep) !important; color:var(--vx-brand-on-dark-bright) !important; box-shadow:inset 3px 0 var(--vx-brand-on-dark-bright); }
+
+.main-content { min-height:100vh; padding-top:68px; background:var(--vx-canvas); }
+.top-bar { position:fixed !important; inset:0 0 auto 260px; z-index:1000 !important; width:auto; min-height:68px; padding:10px 28px !important; }
+.topbar-context { display:flex; align-items:center; gap:11px; min-width:0; }
+.topbar-context-icon { display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center; border:1px solid var(--vx-brand-border); border-radius:10px; background:var(--vx-brand-soft); color:var(--vx-brand); font-size:1.05rem; }
+.topbar-context[data-sidebar-opener] { border: 0; padding: 0; background: transparent; text-align: start; cursor: pointer; }
+.topbar-context-copy { display:grid; gap:2px; min-width:0; }
+.topbar-context-copy span { color:var(--vx-text-soft); font-size:.67rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+.topbar-context-copy strong { overflow:hidden; color:var(--vx-text); font-size:.94rem; text-overflow:ellipsis; white-space:nowrap; }
+.header-right { gap:12px !important; }
+.clock { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid var(--vx-border); border-radius:10px; background:var(--vx-white-a80); color:var(--vx-text-muted) !important; font-size:.76rem !important; white-space:nowrap; }
+.profile-dropdown { z-index:1001; }
+.profile-btn { display:flex; align-items:center; gap:9px; padding:5px 9px 5px 6px !important; border:1px solid var(--vx-border) !important; border-radius:12px !important; background:var(--vx-surface) !important; }
+.profile-avatar { border-radius:10px !important; background:var(--vx-brand) !important; }
+.profile-copy { display:grid; gap:1px; text-align:left; }
+.profile-copy strong { color:var(--vx-text); font-size:.84rem; }
+.profile-copy small { color:var(--vx-text-soft); font-size:.67rem; }
+.dropdown-menu { top:calc(100% + 8px) !important; overflow:hidden; border-color:var(--vx-border) !important; border-radius:12px !important; box-shadow:0 14px 34px rgba(14,46,35,.14) !important; }
+.dropdown-item { font-size:.78rem; }
+.page-content { width:100%; max-width:1680px; margin:0 auto; padding:28px 34px 36px !important; }
+.footer { display:flex !important; align-items:center; justify-content:space-between; padding:18px 34px !important; border-color:var(--vx-border) !important; text-align:left !important; }
+
+.hero-summary { display:grid; justify-items:center; margin-left:auto; padding:11px 18px; border:1px solid var(--vx-brand-border); border-radius:14px; background:var(--vx-white-a72); }
+.hero-summary strong { color:var(--vx-brand); font-size:1.8rem; }
+.hero-summary span { color:var(--vx-text-muted) !important; font-size:.64rem !important; font-weight:700; text-transform:uppercase; }
+
+.card { border:1px solid var(--vx-border); border-radius:18px !important; background:var(--vx-surface); box-shadow:var(--vx-shadow-sm) !important; }
+.card-header { padding:18px 21px !important; border-bottom:1px solid var(--vx-border) !important; background:var(--vx-surface-raised); }
+.card-title { color:var(--vx-text) !important; font-size:1rem !important; font-weight:750 !important; }
+.section-kicker { color:var(--vx-brand); font-size:.64rem; font-weight:850; letter-spacing:.11em; text-transform:uppercase; }
+.table-container { overflow:auto; border-radius: var(--vx-radius); }
+.table th,.table td { padding:13px 18px !important; border-color:var(--vx-border) !important; }
+.table th { background: linear-gradient(180deg, var(--vx-surface-raised) 0%, var(--vx-surface-muted) 100%) !important; color: var(--vx-text) !important; font-size: .73rem !important; font-weight: 750 !important; letter-spacing: .035em; text-transform: uppercase; border-bottom: 2px solid var(--vx-brand-border) !important; }
+.table td { color:var(--vx-text) !important; font-size:.84rem !important; }
+.btn { display:inline-flex !important; min-height:40px; align-items:center; justify-content:center; padding:9px 15px !important; border-radius:10px !important; font-size:.75rem !important; font-weight:750 !important; }
+.btn-primary { background:var(--vx-brand) !important; color:var(--vx-surface) !important; box-shadow:0 6px 14px rgba(0,112,76,.13); }
+.btn-primary:hover { background:var(--vx-success-strong) !important; }
+.btn-secondary { border:1px solid var(--vx-border-strong) !important; background:var(--vx-surface) !important; color:var(--vx-text) !important; }
+.form-input { min-height:42px; border:1px solid var(--vx-border-strong) !important; border-radius:10px !important; background:var(--vx-surface); color:var(--vx-text); font-size:.76rem !important; }
+.form-input:focus { border-color:var(--vx-brand-on-dark) !important; box-shadow:0 0 0 3px rgba(0,112,76,.1) !important; }
+.status-badge { padding:5px 9px !important; font-size:.67rem !important; font-weight:800 !important; }
+.empty-state { color:var(--vx-text-soft) !important; }
+.pagination { display:flex; flex-wrap:wrap; gap:5px; }
+.pagination a,.pagination span { border-color:var(--vx-border) !important; border-radius:8px !important; font-size:.72rem; }
+
+@media(max-width:768px){
+    body.menu-open{overflow:hidden}.sidebar{width:min(82vw,290px);transform:translateX(-100%);box-shadow:12px 0 30px rgba(15,23,42,.22)}.sidebar.show{transform:translateX(0)}.main-content{margin-left:0;padding-top:60px}.top-bar{left:0;min-height:60px;padding:8px 14px!important}.menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--vx-border);border-radius:10px}.topbar-context-copy span,.clock{display:none}.topbar-context-icon{flex-basis:34px;width:34px;height:34px;font-size:1.1rem}.topbar-context-copy strong{font-size:.97rem}.profile-copy small{display:none}.page-content{padding:18px 14px 28px!important}.footer{gap:10px;padding-inline:16px!important;font-size:.7rem!important}.hero-summary{width:100%;grid-template-columns:auto 1fr;align-items:center;justify-items:start;margin-left:0;gap:9px}.hero-summary strong{font-size:1.35rem}.sidebar-backdrop.show{display:block}}
+@media(max-width:480px){.profile-copy{display:none}.topbar-context{gap:7px}.topbar-context-copy strong{max-width:115px}.footer div:last-child{display:none}}
+
+.top-bar .header-right {
+    gap: 2px !important;
+}
+
+.top-bar :is(.theme-toggle, #studentNotificationBell, .profile-shortcut) {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.top-bar .profile-shortcut {
+    min-height: 36px;
+    padding: 2px !important;
+}
+
+.top-bar :is(.theme-toggle, #studentNotificationBell) {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.top-bar :is(.theme-toggle, #studentNotificationBell) svg {
+    width: 15px;
+    height: 15px;
+}
+
+.top-bar .profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% !important;
+    font-size: .85rem;
+}
+
+.top-bar .clock { margin-inline: 8px; }

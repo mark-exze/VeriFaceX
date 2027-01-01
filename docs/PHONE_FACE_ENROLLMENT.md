@@ -1,0 +1,31 @@
+# Phone enrollment and two-way approved-template synchronization
+
+This is opt-in. No environment values, databases or live biometric records are changed by installing the code. No migration is required. Camera A/B verification and occupancy remain laboratory-only.
+
+## Enable after testing
+
+1. Deploy the same release to Render and the laboratory checkout. Keep DEPLOYMENT_MODE=cloud on Render and lab locally; never disable TLS verification.
+2. Both sides need HYBRID_ENABLED=true, HYBRID_BIOMETRIC_SYNC_ENABLED=true, the same HYBRID_STATION_ID and a new, matching HYBRID_BIOMETRIC_SECRET (at least 32 random characters). This secret MUST differ from HYBRID_STATION_SECRET. Generate and store privately, never in Git or browser code. The credential is privileged to exchange eligible students' templates; restrict it to the trusted lab.
+3. Render additionally needs PHONE_FACE_ENROLLMENT_ENABLED=true. Laboratory keeps its existing HYBRID_CLOUD_URL=https://verifacex.codeuplabs.com and room/event configuration. Clear/rebuild Laravel configuration through the normal deployment process after approved secret changes.
+4. Both databases must already contain the active Student with exactly matching normalized university ID, email and recorded consent version. Accounts and consent are NOT copied or invented. Resolve identity mismatches through existing authorized administration; do not bypass consent.
+5. Keep existing Windows Task Scheduler running Laravel schedule:run every minute. Existing hybrid:sync now runs face synchronization before attendance synchronization when enabled. It must run under the same local APP_KEY and private storage access. Avoid duplicate schedulers. No Render worker or inbound lab port is needed.
+6. Student opens /student/face-enrollment in their phone's current Safari/Chrome/Edge over HTTPS, grants camera access, and captures the existing three guided poses. First enrollment activates templates. Re-enrollment remains pending until an Administrator approves it on the originating installation. The cloud approvals page is enabled with the same feature flags; lab approvals remain unchanged.
+7. Verify with an explicitly authorized test account: enroll online, run the lab job, verify templates locally without printing them, perform authorized lab verification, then approve a replacement locally and verify the online enrollment reflects it. Also test denied camera permission, offline/reconnect and concurrent changes. Unit tests do not prove physical-phone or production synchronization acceptance.
+
+## Data and security
+
+Only active, approved numerical templates are exchanged. No raw/reference images, pending replacement templates, names, passwords or attendance algorithms are transferred. Transport uses verified HTTPS plus a dedicated HMAC bound to the path, timestamp and encrypted body. Request/response payloads are independently authenticated/encrypted with a key derived from the dedicated biometric secret; a fresh request nonce binds the response. Cloud replay nonces use the existing shared cache (production database-backed). Both stored template sets use their own application's encryption key. Never share APP_KEY between installations merely for synchronization.
+
+Cloud templates live in Aiven face_embeddings, encrypted through the existing cast when the feature is enabled. Existing plaintext records are readable but are not rewritten automatically. Reference images for pending re-enrollment remain in the existing encrypted database request fields on the originating installation, and are cleared by the existing approval/rejection flow. No permanent upload is written to Render's ephemeral filesystem by this flow. Existing local reference files are not transferred or deleted by synchronization.
+
+The lab keeps an encrypted private checkpoint at storage/app/private/hybrid/biometrics.enc with an exclusive process lock and atomic file replacement. Do not delete/reset this checkpoint to resolve a conflict: losing it forces conservative initial pairing. Back it up privately using the approved local backup policy. No template data is logged. Status prints aggregate synchronized/conflict/blocked/offline counts only. A bounded run yields before monopolizing the minute scheduler.
+
+## Conflicts, recovery and limitations
+
+First pairing fills an empty destination or accepts identical templates. Differing nonempty initial enrollments are blocked. Subsequent updates compare the last shared revision: a change on only one side propagates; concurrent changes are preserved and flagged for administrator review. Retries are idempotent, including a lost response after cloud acceptance. A local edit during the HTTP request is never overwritten. Deletions/consent revocations are NOT propagated automatically; a removed local set is not silently restored after a known checkpoint. Coordinate revocation/deletion on both installations through the existing authorized workflow. Archived/inactive accounts are excluded by existing model scopes and eligibility checks.
+
+For offline status, restore internet and rerun; committed database templates remain the durable source, with no 15-minute biometric expiry. For blocked status, check matching account identity/consent, model version, feature flags, dedicated credentials, HTTPS and private checkpoint permissions. For conflicts, pause the biometric feature and have an Administrator compare enrollment provenance and deliberately re-enroll/approve the intended face on both installations. Do not guess a winner or reset checkpoints blindly. Existing attendance queues retain their separate expiry/recovery rules.
+
+This credential currently represents one trusted laboratory installation. Separate station-specific credentials/revocation and automated per-student conflict resolution UI are not provided. Mobile model loading/inference depends on browser/device resources; camera capture alone is not a claim of strong liveness or identity proof. Existing guided pose/obstruction checks are retained.
+
+Rollback: set PHONE_FACE_ENROLLMENT_ENABLED=false and HYBRID_BIOMETRIC_SYNC_ENABLED=false, rebuild configuration, preserve records/checkpoints and do not remove application encryption keys. No database rollback is needed.

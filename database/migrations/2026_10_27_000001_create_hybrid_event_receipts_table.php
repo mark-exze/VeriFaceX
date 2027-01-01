@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('hybrid_event_receipts', function (Blueprint $table) {
+            $table->id();
+            $table->string('station_id', 64);
+            $table->string('event_id', 64);
+            $table->string('payload_hash', 64);
+            $table->unsignedBigInteger('session_id')->index();
+            $table->string('kind', 20);
+            $table->timestamp('received_at');
+            $table->unique(['station_id', 'event_id']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('hybrid_event_receipts');
+    }
+};

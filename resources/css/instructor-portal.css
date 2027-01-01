@@ -1,0 +1,216 @@
+/* Instructor portal layer: mirrors the Administrator visual language while
+   preserving the Instructor-specific workflows and camera workspaces. */
+
+.sidebar { z-index:1100; }
+.main-content { padding-top:68px; }
+.top-bar {
+    position:fixed !important;
+    inset:0 0 auto 260px;
+    z-index:1000 !important;
+    width:auto;
+}
+
+.topbar-context { display:flex; align-items:center; gap:11px; min-width:0; }
+.topbar-context-icon { display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center; border:1px solid var(--vx-brand-border); border-radius:10px; background:var(--vx-brand-soft); color:var(--vx-brand); font-size:1.05rem; }
+.topbar-context-copy { display:grid; gap:2px; min-width:0; }
+.topbar-context-copy span { color:var(--vx-text-soft); font-size:.67rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+.topbar-context-copy strong { overflow:hidden; color:var(--vx-text); font-size:.94rem; text-overflow:ellipsis; white-space:nowrap; }
+.header-right { gap:12px !important; }
+.clock { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid var(--vx-border); border-radius:10px; background:var(--vx-white-a80); white-space:nowrap; }
+.profile-dropdown { z-index:1001; }
+.profile-btn { display:flex; align-items:center; gap:9px; padding:5px 9px 5px 6px !important; border:1px solid var(--vx-border) !important; border-radius:12px !important; background:var(--vx-surface) !important; }
+.profile-avatar { border-radius:10px !important; }
+.profile-copy { display:grid; gap:1px; text-align:left; }
+.profile-copy strong { color:var(--vx-text); font-size:.84rem; }
+.profile-copy small { color:var(--vx-text-soft); font-size:.67rem; }
+.footer { display:flex !important; align-items:center; justify-content:space-between; text-align:left !important; }
+
+/* Page identity now comes from the shared <x-page-hero> component. */
+
+/* Shared instructor surfaces */
+.page-content > .card, .page-content > form > .card { border-radius:18px !important; }
+.card-header h2, .card-header h3 { margin:0; font-size:1rem; font-weight:720; }
+.card-header p { margin:4px 0 0; color:var(--vx-text-muted); font-size:.78rem; }
+.table-container table td:first-child, .table-container table th:first-child { padding-left:24px !important; }
+.table-container table td:last-child, .table-container table th:last-child { padding-right:24px !important; }
+.table-container small { color:var(--vx-text-muted); line-height:1.5; }
+.table-container td .btn + .btn { margin-left:6px; }
+.table-container td:last-child { white-space:normal; }
+.form-group label, label:has(> .form-input) { color:var(--vx-text); font-size:.78rem; font-weight:680; }
+.date-filter, .offering-picker { padding:8px; border:1px solid rgba(201,216,209,.9); border-radius:13px; background:var(--vx-white-a72); }
+
+/* Dashboard */
+.kpi-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+.kpi-card { min-height:80px; display:flex; flex-direction:column; justify-content:flex-end; padding:8px 10px !important; }
+.kpi-card::before { position:absolute; top:8px; right:10px; display:grid; width:22px; height:22px; place-items:center; border-radius:6px; background:var(--vx-brand-soft); color:var(--vx-brand); font-family:"remixicon"; font-size:.8rem; content:"\ee2b"; }
+.kpi-card:nth-child(2)::before { content:"\f264"; }
+.kpi-card:nth-child(3)::before { content:"\eb27"; }
+.kpi-card:nth-child(4)::before { content:"\f2d2"; }
+.kpi-card:nth-child(5)::before { content:"\ef43"; }
+
+/* Course and enrollment workspaces */
+.offering-form { padding:2px; }
+.meeting-section { border-color:var(--vx-border) !important; background:var(--vx-brand-faint) !important; }
+.meeting-heading strong { color:var(--vx-text); }
+.schedule-line { padding:4px 0; }
+.schedule-line strong { color:var(--vx-brand-strong); }
+.add-students-section { margin:0 -22px -22px; padding:22px !important; border-top:1px solid var(--vx-border) !important; background:var(--vx-surface-raised); }
+.student-choice { border-color:var(--vx-border) !important; border-radius:11px !important; }
+
+/* Monitoring directories and stations */
+.page-content:has(> [data-camera-station-page], > #persistentMonitoringView:not([hidden]) [data-camera-station-page]) { max-width:none; }
+.station-primary-controls { min-height:64px; margin-bottom:14px !important; padding:11px 16px !important; }
+.station-primary-controls .station-control-copy { min-width:0; }
+.station-primary-controls .station-control-copy h1 { margin:1px 0 0; color:var(--vx-text); font-size:1.12rem; line-height:1.2; }
+.station-primary-controls .station-control-copy p { margin:2px 0 0; font-size:.76rem; }
+.station-primary-controls .monitoring-kicker { margin:0; font-size:.62rem; }
+.station-context { display:grid !important; grid-template-columns:minmax(130px,.35fr) minmax(0,1.65fr); gap:0 !important; padding:0 !important; }
+.station-context > div { min-height:82px; justify-content:center; padding:18px 22px; }
+.station-context > div + div { border-left:1px solid var(--vx-border); }
+.station-context span, .camera-context-label span { color:var(--vx-text-soft); font-size:.68rem; font-weight:760; letter-spacing:.08em; text-transform:uppercase; }
+.station-context strong { margin-top:5px; color:var(--vx-text); font-size:1rem; }
+.station-controls { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 18px; padding-left:70px !important; }
+.station-controls::before { position:absolute; left:22px; display:grid; width:36px; height:36px; place-items:center; border-radius:11px; background:var(--vx-brand-soft); color:var(--vx-brand); font-family:"remixicon"; font-size:1.15rem; content:"\f2d2"; }
+.station-controls > strong { color:var(--vx-text); font-size:.95rem; }
+.station-controls > p { grid-column:1; margin:0; color:var(--vx-text-muted); font-size:.8rem; line-height:1.5; }
+.station-control-actions { display:flex; grid-column:2; grid-row:1/3; align-items:center; justify-content:flex-end; gap:8px; }
+.station-grid { gap:14px !important; }
+.camera-panel { padding:0 !important; }
+.camera-panel > h2 { display:flex; align-items:center; min-height:56px; margin:0; padding:12px 16px; border-bottom:1px solid var(--vx-border); background:linear-gradient(180deg,var(--vx-surface),var(--vx-surface-raised)); font-size:1rem; }
+.camera-panel > h2::before { display:grid; flex:0 0 36px; width:36px; height:36px; margin-right:11px; place-items:center; border-radius:10px; background:var(--vx-brand-soft); color:var(--vx-brand); font-family:"remixicon"; font-size:1.05rem; content:"\eb2d"; }
+.camera-b-panel > h2::before { content:"\f264"; }
+.camera-panel > #multiFactorAttendanceApp, .camera-panel > #occupancyMonitorApp, .camera-panel > p { padding:12px 16px 18px; }
+.camera-a-toolbar { margin:0 0 8px !important; }
+.camera-a-toolbar .status-badge { display:inline-flex; align-items:center; gap:6px; }
+.camera-a-toolbar .status-badge::before { width:6px; height:6px; border-radius:50%; background:currentColor; content:""; }
+.camera-panel label { display:block; margin:12px 0 7px; color:var(--vx-text); font-size:.76rem; font-weight:680; }
+.video-stage { border:1px solid var(--vx-sidebar-2); border-radius:14px !important; background:var(--vx-sidebar-deep) !important; box-shadow:0 14px 28px rgba(15,35,27,.14); }
+.automatic-flow { gap:8px !important; counter-reset:flow; }
+.automatic-flow li { position:relative; min-height:50px; display:flex; align-items:center; padding:10px 9px 10px 36px !important; border:1px solid var(--vx-border); background:var(--vx-surface-muted) !important; color:var(--vx-text-muted); font-weight:650; }
+.automatic-flow li::before { position:absolute; left:9px; display:grid; width:20px; height:20px; place-items:center; border-radius:50%; background:var(--vx-brand-soft); color:var(--vx-brand); counter-increment:flow; content:counter(flow); font-size:.65rem; font-weight:800; }
+.camera-a-state { border:1px solid var(--vx-border); background:var(--vx-surface-raised) !important; }
+.camera-a-state strong { color:var(--vx-text); }
+.camera-context-label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0; padding:12px; border:1px solid var(--vx-border); border-radius:10px; background:var(--vx-brand-faint); }
+.recovery-fallback { border-color:var(--vx-border-strong) !important; background:var(--vx-surface-raised); }
+.recovery-fallback summary { font-size:.76rem; font-weight:650; }
+
+/* Legacy instructor pages are normalized without changing behavior. */
+.profile-container, .alerts-container, .attendance-container, .my-classes-container { padding:0 !important; }
+.profile-grid { gap:20px !important; }
+.profile-card, .filters-bar, .summary-section, .records-table, .alerts-table, .bulk-actions, .class-card {
+    border:1px solid var(--vx-border) !important;
+    border-radius:18px !important;
+    background:var(--vx-surface) !important;
+    box-shadow:var(--vx-shadow-sm) !important;
+}
+.profile-card { overflow:hidden; }
+.profile-card form { padding:22px; }
+.profile-card .card-header { padding:19px 22px !important; background:var(--vx-surface-raised) !important; }
+.profile-card input, .filters-form select, .filters-form input, .search-form input { min-height:42px; border:1px solid var(--vx-border-strong) !important; border-radius:10px !important; }
+.btn-save, .btn-action, .btn-bulk { min-height:40px; padding:9px 15px !important; border:1px solid var(--vx-brand) !important; border-radius:10px !important; background:var(--vx-brand) !important; color:var(--vx-surface) !important; font-weight:680; text-decoration:none; }
+.class-grid { gap:18px !important; }
+
+/* Keep the active camera station mounted while instructor pages change in-place. */
+#instructorPortalWorkspace[hidden], #persistentMonitoringView[hidden], .persistent-monitoring-dock[hidden] { display:none !important; }
+#instructorPortalWorkspace { min-width:0; }
+.page-content[aria-busy="true"] { cursor:progress; }
+.page-content[aria-busy="true"] #instructorPortalWorkspace { opacity:.56; pointer-events:none; }
+.persistent-navigation-error { max-width:760px; margin:0 auto; }
+.persistent-monitoring-dock {
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:90;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    width:min(540px,calc(100vw - 44px));
+    align-items:center;
+    gap:11px;
+    padding:12px 13px;
+    border:1px solid var(--vx-brand-border);
+    border-radius:16px;
+    background:var(--vx-surface);
+    box-shadow:0 18px 42px rgba(13,48,35,.2);
+    backdrop-filter:blur(12px);
+}
+.persistent-monitoring-pulse { width:11px; height:11px; border-radius:50%; background:var(--vx-brand-bright); box-shadow:0 0 0 6px rgba(18,166,111,.13); animation:persistentMonitoringPulse 1.8s ease-out infinite; }
+.persistent-monitoring-copy { display:flex; min-width:0; flex-direction:column; gap:2px; }
+.persistent-monitoring-copy small { color:var(--vx-brand); font-size:.66rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+.persistent-monitoring-copy strong { overflow:hidden; color:var(--vx-text); font-size:.82rem; text-overflow:ellipsis; white-space:nowrap; }
+.persistent-monitoring-dock .btn { white-space:nowrap; }
+@keyframes persistentMonitoringPulse { 0%{box-shadow:0 0 0 0 rgba(18,166,111,.3)} 70%{box-shadow:0 0 0 9px var(--vx-transparent)} 100%{box-shadow:0 0 0 0 var(--vx-transparent)} }
+
+@media (max-width:1100px) {
+    .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+    .station-grid { grid-template-columns:1fr !important; }
+    .station-controls { grid-template-columns:1fr; padding:66px 18px 18px !important; }
+    .station-controls::before { top:18px; left:18px; }
+    .station-controls > p, .station-control-actions { grid-column:auto; grid-row:auto; }
+    .station-control-actions { flex-wrap:wrap; justify-content:flex-start; margin-top:8px; }
+}
+@media (max-width:768px) {
+    .main-content { padding-top:60px; }
+    .top-bar { left:0; }
+    .topbar-context-copy span, .clock { display:none; }
+    .topbar-context-icon { flex-basis:34px; width:34px; height:34px; font-size:1.1rem; }
+    .profile-copy small { display:none; }
+    .footer { gap:10px; padding-inline:16px !important; }
+    .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .station-context { grid-template-columns:1fr; }
+    .station-context > div + div { border-top:1px solid var(--vx-border); border-left:0; }
+    .station-control-actions { align-items:stretch; flex-direction:column; }
+    .station-control-actions .btn { width:100%; margin:0 !important; }
+    .persistent-monitoring-dock { right:12px; bottom:12px; width:calc(100vw - 24px); }
+}
+@media (max-width:480px) {
+    .kpi-grid { grid-template-columns:1fr !important; }
+    .profile-copy { display:none; }
+    .camera-panel > h2 { font-size:.94rem; }
+    .persistent-monitoring-dock { grid-template-columns:auto minmax(0,1fr); }
+    .persistent-monitoring-dock .btn { grid-column:1/-1; width:100%; }
+}
+
+.station-control-actions{flex-wrap:wrap;min-width:0}.monitoring-voice-choice{display:flex;align-items:center;gap:8px;color:var(--vx-text-muted);font-size:.8rem;min-width:0}.monitoring-voice-choice select{flex:1;min-width:0;width:auto;max-width:240px;min-height:40px;margin:0}
+
+.top-bar .header-right {
+    gap: 2px !important;
+}
+
+.top-bar :is(.theme-toggle, #studentNotificationBell, .profile-shortcut) {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.top-bar .profile-shortcut {
+    min-height: 36px;
+    padding: 2px !important;
+}
+
+.top-bar :is(.theme-toggle, #studentNotificationBell) {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.top-bar :is(.theme-toggle, #studentNotificationBell) svg {
+    width: 18px;
+    height: 18px;
+}
+
+.top-bar .profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% !important;
+    font-size: .85rem;
+}
+
+.top-bar .clock { margin-inline: 8px; }
+
+.topbar-context[data-sidebar-opener] { border:0; padding:0; background:transparent; text-align:start; cursor:pointer; }
+.instructor-account-menu { position:relative; }
+.instructor-account-menu summary { list-style:none; cursor:pointer; }
+.instructor-account-menu summary::-webkit-details-marker { display:none; }
+.instructor-account-menu nav { position:absolute; right:0; top:100%; z-index:120; min-width:155px; padding:6px; border:1px solid var(--vx-border); border-radius:12px; background:var(--vx-surface); box-shadow:var(--vx-shadow-sm); }
+.instructor-account-menu nav a { display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 12px; border-radius:7px; color:var(--vx-text); text-decoration:none; }
+.instructor-account-menu nav a:is(:hover,:focus-visible) { background:var(--vx-surface-muted); }

@@ -1,0 +1,74 @@
+/* Theme overrides are screen-only so reports retain their light print palette. */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --vx-canvas: #101815;
+        --vx-surface: #19241f;
+        --vx-surface-raised: #1d2b24;
+        --vx-surface-muted: #202f28;
+        --vx-surface-faint: #1b2822;
+        --vx-text: #e5efe9;
+        --vx-text-muted: #afc2b7;
+        --vx-text-soft: #a9bdb1;
+        --vx-text-secondary: #b9ccc1;
+        --vx-border: #354a3e;
+        --vx-border-strong: #4f6959;
+        --vx-brand: #6bdbac;
+        --vx-brand-strong: #96edc6;
+        --vx-brand-soft: #203c2f;
+        --vx-brand-faint: #1d3228;
+        --vx-brand-border: #3c6551;
+        --vx-brand-border-strong: #609b7d;
+        --vx-success-strong: #81dfb0;
+        --vx-danger-strong: #ffada7;
+        --vx-warning-strong: #f3cc7d;
+        --vx-info-strong: #9dcaff;
+        --vx-danger-soft: #452724;
+        --vx-warning-soft: #3d3320;
+        --vx-info-soft: #24374c;
+        --vx-danger-border: #86534d;
+        --vx-warning-border: #816c39;
+        --vx-info-border: #466988;
+        --vx-selection: #315c46;
+        --vx-scrollbar: #405b4b;
+        --vx-scrollbar-hover: #5b7a67;
+        --vx-white-a72: rgba(25, 36, 31, .92);
+        --vx-white-a80: rgba(25, 36, 31, .95);
+        --vx-shadow-sm: 0 2px 8px rgba(0,0,0,.16);
+        --vx-shadow: 0 12px 30px rgba(0,0,0,.25);
+        --vx-ring: 0 0 0 3px rgba(107,219,172,.2);
+    }
+    [data-theme="dark"] .portal-ui :is(.main-content, .page-content) { background: var(--vx-canvas) !important; }
+    [data-theme="dark"] .portal-ui :is(.top-bar, .card, .kpi-card, .stat-card, .stats-card, .metric-card, .chart-card, .modal-content, .modal-header, .modal-body, .modal-footer, .admin-confirm-dialog, .dropdown-menu, .profile-btn, .clock, .filter-card, .report-controls, .dashboard-jump-nav) { background: var(--vx-surface) !important; border-color: var(--vx-border) !important; color: var(--vx-text) !important; }
+    [data-theme="dark"] .portal-ui :is(h1, h2, h3, h4, label, .card-title, .kpi-value, .stat-value, .topbar-context-copy strong, .profile-copy strong, .table-primary, .offering-course strong, .offering-person strong, .offering-term strong, .course-snapshot strong, .academic-title, .student-name) { color: var(--vx-text) !important; }
+    [data-theme="dark"] .portal-ui :is(.card p, .card small, .kpi-label, .stat-label, .table-secondary, .profile-copy small, .offering-person span, .offering-term span, .form-hint, .form-help, .text-muted) { color: var(--vx-text-muted) !important; }
+    [data-theme="dark"] .portal-ui :is(.card-header, .table-toolbar, .bulk-actions, .students-bulk-actions, .student-details-panel, .offering-section, .course-snapshot > span, .audit-dashboard-icon, .kpi-icon, .topbar-context-icon, .academic-code, .meeting-day) { background: var(--vx-surface-muted) !important; border-color: var(--vx-border) !important; color: var(--vx-text) !important; }
+    [data-theme="dark"] .portal-ui :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-input) { background: var(--vx-surface-raised) !important; border-color: var(--vx-border-strong) !important; color: var(--vx-text) !important; }
+    [data-theme="dark"] .portal-ui input::placeholder, [data-theme="dark"] .portal-ui textarea::placeholder { color: var(--vx-text-muted); opacity: 1; }
+    [data-theme="dark"] .portal-ui :is(.btn-secondary, .btn-export, .dropdown-item, .modal-close, .academic-chip) { background: var(--vx-surface-muted) !important; color: var(--vx-text) !important; border-color: var(--vx-border-strong) !important; }
+    [data-theme="dark"] .portal-ui :is(.btn-primary, .profile-avatar, .vx-page-hero-icon) { background: var(--vx-brand) !important; color: var(--vx-canvas) !important; }
+    [data-theme="dark"] .portal-ui .btn-primary:hover { background: var(--vx-brand-strong) !important; }
+    [data-theme="dark"] .portal-ui :is(.table-container, .table-container table, .table-container tr, .table-container td, .table-container th) { border-color: var(--vx-border) !important; }
+    [data-theme="dark"] .portal-ui .table-container tbody tr { background: var(--vx-surface) !important; }
+    [data-theme="dark"] .portal-ui .table-container tbody tr:nth-child(even) { background: var(--vx-surface-faint) !important; }
+    [data-theme="dark"] .portal-ui .table-container tbody td { background: transparent; }
+    [data-theme="dark"] .portal-ui :is(.audit-dashboard-item, .course-snapshot > span) { border-color: var(--vx-border) !important; }
+    [data-theme="dark"] .portal-ui :is(.status-active, .status-present, .status-success) { background: var(--vx-brand-soft) !important; color: var(--vx-success-strong) !important; }
+    [data-theme="dark"] .portal-ui :is(.status-inactive, .status-absent, .status-danger) { background: var(--vx-danger-soft) !important; color: var(--vx-danger-strong) !important; }
+    [data-theme="dark"] .portal-ui :is(.status-warning, .status-late) { background: var(--vx-warning-soft) !important; color: var(--vx-warning-strong) !important; }
+    [data-theme="dark"] .portal-ui .status-info { background: var(--vx-info-soft) !important; color: var(--vx-info-strong) !important; }
+    [data-theme="dark"] .portal-ui .metric-card--positive strong { color: var(--vx-success-strong); }
+    [data-theme="dark"] .portal-ui .metric-card--attention strong { color: var(--vx-warning-strong); }
+    [data-theme="dark"] .portal-ui .topbar-context-copy span { color: var(--vx-text-muted); }
+    [data-theme="dark"] .portal-ui :is(.selection-actions, .academic-badge, .donut-chart > div) { background: var(--vx-surface-muted) !important; color: var(--vx-text) !important; border-color: var(--vx-border) !important; }
+    [data-theme="dark"] .portal-ui :is(.chart-legend, .chart-legend strong, .donut-chart strong) { color: var(--vx-text) !important; }
+    [data-theme="dark"] .portal-ui :is(.chart-legend span, .donut-chart span) { color: var(--vx-text-muted) !important; }
+    [data-theme="dark"] .portal-ui :is(.text-link, .selection-count strong) { color: var(--vx-brand) !important; }
+}
+.theme-toggle { display: inline-grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border: 1px solid var(--vx-border); border-radius: 10px; background: var(--vx-surface); color: var(--vx-text); cursor: pointer; }
+.theme-toggle:hover { background: var(--vx-surface-muted); border-color: var(--vx-brand); }
+.theme-toggle:focus-visible { outline: 2px solid var(--vx-brand); outline-offset: 3px; }
+.theme-sun { display: none; }
+[data-theme="dark"] .theme-sun { display: block; }
+[data-theme="dark"] .theme-moon { display: none; }
+@media print { .theme-toggle { display: none !important; } }

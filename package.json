@@ -1,0 +1,30 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test tests/js/*.test.js",
+        "build": "vite build",
+        "dev": "vite",
+        "test:face-quality": "node --test tests/js/face-quality.test.js",
+        "test:barcode": "node --test tests/js/barcode-decoder.test.js",
+        "test:occupancy": "node --test tests/js/occupancy-tracker.test.js",
+        "test:obstruction": "node --test tests/js/obstruction-detector.test.js"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "axios": "^1.20.0",
+        "bwip-js": "^3.1.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@tensorflow-models/coco-ssd": "2.2.3",
+        "@tensorflow/tfjs": "4.22.0",
+        "@vladmandic/face-api": "1.7.15",
+        "@zxing/library": "0.21.3",
+        "onnxruntime-web": "^1.22.0"
+    }
+}
